@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>for you, my love 💘</title>
+  <style>
+    :root{
+      --bg1:#120018;
+      --bg2:#2a001c;
+      --text:#fff7fb;
+      --muted:#ffd3e8cc;
+      --accent:#ff4d8d;
+      --accent2:#ff86b3;
+      --shadow: 0 18px 60px #00000066;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 20% 10%, #ff3d7a25, transparent 60%),
+        radial-gradient(1000px 600px at 80% 20%, #ffb3d725, transparent 60%),
+        radial-gradient(1000px 700px at 50% 100%, #a400ff1f, transparent 55%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+    .wrap{
+      min-height:100%;
+      display:grid;
+      place-items:center;
+      padding:28px 16px 60px;
+      position:relative;
+    }
+
+    .hearts{position:fixed; inset:0; pointer-events:none; overflow:hidden;}
+    .heart{
+      position:absolute;
+      width:18px;height:18px;
+      transform:rotate(45deg);
+      background:var(--accent);
+      opacity:0;
+      animation: floatUp linear forwards;
+      filter: drop-shadow(0 8px 10px #00000055);
+    }
+    .heart:before,.heart:after{
+      content:"";
+      position:absolute;
+      width:18px;height:18px;
+      background:inherit;
+      border-radius:50%;
+    }
+    .heart:before{left:-9px; top:0}
+    .heart:after{left:0; top:-9px}
+    @keyframes floatUp{
+      0%{ transform:translateY(10px) rotate(45deg) scale(.7); opacity:0;}
+      10%{opacity:.85}
+      100%{ transform:translateY(-110vh) rotate(45deg) scale(1.25); opacity:0;}
+    }
+
+    .card{
+      width:min(760px, 96vw);
+      background: linear-gradient(180deg, #ffffff12, #ffffff08);
+      border:1px solid #ffffff24;
+      border-radius:22px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+      backdrop-filter: blur(10px);
+    }
+    .top{
+      padding:26px 24px 14px;
+      border-bottom:1px solid #ffffff18;
+      background:
+        radial-gradient(900px 140px at 10% 0%, #ff4d8d2b, transparent 60%),
+        radial-gradient(900px 180px at 90% 0%, #ff86b32b, transparent 60%);
+    }
+    h1{
+      margin:0 0 8px;
+      font-weight:800;
+      letter-spacing:.2px;
+      font-size: clamp(22px, 3.7vw, 34px);
+      text-transform: lowercase;
+    }
+    .subtitle{
+      margin:0;
+      color:var(--muted);
+      line-height:1.4;
+      font-size: 15px;
+      text-transform: lowercase;
+    }
+    .content{padding:18px 24px 24px}
+    .step{display:none}
+    .step.active{display:block; animation: pop .28s ease-out}
+    @keyframes pop{from{transform:translateY(6px); opacity:0} to{transform:translateY(0); opacity:1}}
+
+    .pillrow{
+      display:flex; flex-wrap:wrap; gap:10px;
+      margin:14px 0 6px;
+    }
+    .pill{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid #ffffff25;
+      background:#00000014;
+      color:var(--text);
+      cursor:pointer;
+      user-select:none;
+      transition: transform .08s ease, background .2s ease, border-color .2s ease;
+      text-transform: lowercase;
+    }
+    .pill:hover{transform: translateY(-1px); background:#ffffff12; border-color:#ffffff35}
+    .pill:active{transform: translateY(0px) scale(.99)}
+    .pill .dot{
+      width:10px;height:10px;border-radius:50%;
+      background:var(--accent2);
+      box-shadow:0 0 0 3px #ff86b325;
+    }
+
+    .btnrow{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; align-items:center}
+    button{
+      appearance:none; border:0;
+      padding:12px 14px;
+      border-radius:14px;
+      cursor:pointer;
+      font-weight:700;
+      letter-spacing:.2px;
+      transition: transform .08s ease, filter .2s ease;
+      text-transform: lowercase;
+      will-change: transform;
+    }
+    button:active{transform:scale(.99)}
+    .primary{
+      background: linear-gradient(180deg, var(--accent), #ff2f78);
+      color:white;
+      box-shadow: 0 12px 30px #ff2f7840;
+    }
+    .ghost{
+      background: #ffffff12;
+      color: var(--text);
+      border:1px solid #ffffff25;
+    }
+    .tiny{
+      font-size:13px; padding:10px 12px; border-radius:12px;
+    }
+
+    .input{
+      width:100%;
+      margin:10px 0 4px;
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid #ffffff25;
+      background:#00000014;
+      color:var(--text);
+      outline:none;
+      text-transform: lowercase;
+    }
+    .hint{color:var(--muted); font-size:13px; margin:6px 0 0; text-transform: lowercase}
+    .msg{
+      margin-top:12px;
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid #ffffff22;
+      background:#00000014;
+      line-height:1.5;
+      white-space:pre-wrap;
+      text-transform: lowercase;
+    }
+
+    .final{
+      display:grid;
+      gap:14px;
+      align-items:start;
+    }
+    .bigheart{
+      width:86px;height:86px;
+      margin:6px 0 2px;
+      transform: rotate(45deg);
+      background: linear-gradient(180deg, var(--accent2), var(--accent));
+      border-radius:18px;
+      position:relative;
+      filter: drop-shadow(0 18px 30px #ff2f7842);
+    }
+    .bigheart:before,.bigheart:after{
+      content:"";
+      position:absolute;
+      width:86px;height:86px;
+      background:inherit;
+      border-radius:50%;
+    }
+    .bigheart:before{left:-43px; top:0}
+    .bigheart:after{left:0; top:-43px}
+
+    .footer{
+      margin-top:14px;
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+      color: #ffd3e8aa;
+      font-size:12px;
+      text-transform: lowercase;
+    }
+    a{color:#ffd3e8; text-decoration: none; border-bottom:1px dashed #ffd3e866}
+    a:hover{border-bottom-color:#ffd3e8}
+
+    .spark{
+      position:fixed;
+      width:10px;height:10px;
+      transform:rotate(45deg);
+      background:var(--accent2);
+      pointer-events:none;
+      animation: spark .65s ease-out forwards;
+      will-change: transform, opacity;
+    }
+    .spark:before,.spark:after{
+      content:"";
+      position:absolute;
+      width:10px;height:10px;
+      background:inherit;
+      border-radius:50%;
+    }
+    .spark:before{left:-5px; top:0}
+    .spark:after{left:0; top:-5px}
+    @keyframes spark{
+      from{opacity:1; transform:translate(0,0) rotate(45deg) scale(1)}
+      to{opacity:0; transform:translate(var(--dx), var(--dy)) rotate(45deg) scale(.4)}
+    }
+
+    .valwrap{
+      padding:14px;
+      border-radius:18px;
+      border:1px solid #ffffff22;
+      background:#00000014;
+    }
+    .valwrap h2{
+      margin:0 0 10px;
+      font-size:20px;
+      text-transform: lowercase;
+    }
+    .arena{
+      position:relative;
+      height:96px;
+      border-radius:16px;
+      border:1px dashed #ffffff2a;
+      background:#ffffff08;
+      overflow:hidden;
+    }
+    .arena .btn{
+      position:absolute;
+      top:22px;
+    }
+    #yesBtn{left:18px;}
+    #noBtn{left:180px;}
+    .success{
+      margin-top:10px;
+      color:#ffe6f1;
+      text-transform: lowercase;
+      display:none;
+    }
+
+    .list{
+      margin:12px 0 0;
+      padding-left:18px;
+      color: var(--muted);
+      text-transform: lowercase;
+    }
+
+    .checklist{
+      display:grid;
+      gap:10px;
+      margin-top:12px;
+    }
+    .check{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid #ffffff22;
+      background:#00000014;
+      color:var(--text);
+      text-transform: lowercase;
+    }
+    .check input{
+      margin-top:3px;
+      transform: scale(1.15);
+      accent-color: var(--accent);
+    }
+
+    .memgrid{
+      margin-top:12px;
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+    }
+    @media (max-width: 720px){
+      .memgrid{ grid-template-columns: repeat(2, 1fr); }
+    }
+    .mem{
+      margin:0;
+      padding:10px;
+      border-radius:16px;
+      border:1px solid #ffffff22;
+      background:#00000014;
+    }
+    .mem img{
+      width:100%;
+      height:140px;
+      object-fit:cover;
+      border-radius:12px;
+      display:block;
+      border:1px solid #ffffff14;
+    }
+    .mem figcaption{
+      margin-top:8px;
+      color: var(--muted);
+      font-size:12px;
+      line-height:1.35;
+      text-transform: lowercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <div class="wrap">
+    <div class="card">
+      <div class="top">
+        <h1 id="title">hi envy, my love 💘</h1>
+        <p class="subtitle" id="subtitle">
+          i made you a tiny interactive thing. it’ll take a minute and it ends with something cute.
+        </p>
+      </div>
+
+      <div class="content">
+        <!-- step 0 -->
+        <section class="step active" data-step="0">
+          <div class="valwrap">
+            <h2>will you be my valentine, my pretty girl?</h2>
+            <div class="arena" id="arena">
+              <button class="primary btn" id="yesBtn" type="button">yes</button>
+              <button class="ghost btn" id="noBtn" type="button">no</button>
+            </div>
+            <div class="success" id="yesMsg">i knew it. come here my love 💗</div>
+            <p class="hint" style="margin-top:10px">tip: the no button is kinda shy.</p>
+            <div class="btnrow">
+              <button class="primary" id="continue" type="button">continue</button>
+              <button class="ghost" id="rain" type="button">more hearts</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- step 1 -->
+        <section class="step" data-step="1">
+          <p style="margin:0 0 10px; color:var(--muted); text-transform: lowercase">pick your vibe today:</p>
+          <div class="pillrow">
+            <div class="pill" data-mood="soft"><span class="dot"></span> soft</div>
+            <div class="pill" data-mood="playful"><span class="dot"></span> playful</div>
+            <div class="pill" data-mood="romantic"><span class="dot"></span> romantic</div>
+            <div class="pill" data-mood="a little shy"><span class="dot"></span> a little shy</div>
+          </div>
+          <div class="btnrow">
+            <button class="primary" id="to2" type="button">next</button>
+          </div>
+          <p class="hint">tip: tap or click anywhere for a tiny heart burst.</p>
+        </section>
+
+        <!-- step 2 -->
+        <section class="step" data-step="2">
+          <p style="margin:0 0 6px; color:var(--muted); text-transform: lowercase">question 1</p>
+          <h2 style="margin:0 0 10px; font-size:20px; text-transform: lowercase">how should we do our little date right now?</h2>
+          <div class="pillrow">
+            <div class="pill" data-date="a call"><span class="dot"></span> call or voice</div>
+            <div class="pill" data-date="watch anime"><span class="dot"></span> watch anime</div>
+            <div class="pill" data-date="a game"><span class="dot"></span> play a game</div>
+            <div class="pill" data-date="talk and laugh"><span class="dot"></span> talk and laugh</div>
+            <div class="pill" data-date="be a little freaky.."><span class="dot"></span> be a little freaky..</div>
+          </div>
+          <div class="btnrow">
+            <button class="ghost tiny" id="back1" type="button">back</button>
+            <button class="primary" id="toReasons" type="button">next</button>
+          </div>
+        </section>
+
+        <!-- step 3 reasons -->
+        <section class="step" data-step="3">
+          <p style="margin:0 0 6px; color:var(--muted); text-transform: lowercase">a little list</p>
+          <h2 style="margin:0 0 8px; font-size:20px; text-transform: lowercase">reasons i love you, my pretty girl</h2>
+          <div class="msg" id="reasonBox">tap the button and i will reveal them one by one</div>
+          <div class="btnrow">
+            <button class="primary" id="nextReason" type="button">reveal next reason</button>
+            <button class="ghost tiny" id="toMemories" type="button">next</button>
+            <button class="ghost tiny" id="back2" type="button">back</button>
+          </div>
+          <ul class="list" id="reasonList" style="display:none"></ul>
+          <p class="hint">you can keep clicking even after the list ends</p>
+        </section>
+
+        <!-- step 4 memories -->
+        <section class="step" data-step="4">
+          <p style="margin:0 0 6px; color:var(--muted); text-transform: lowercase">our memories together</p>
+          <h2 style="margin:0 0 8px; font-size:20px; text-transform: lowercase">our memories together</h2>
+          <div class="msg">a few little moments i keep close. you make everything feel warmer, my pretty girl.</div>
+
+          <div class="memgrid">
+            <figure class="mem">
+              <img src="mem1.png" alt="memory 1" loading="lazy">
+            </figure>
+            <figure class="mem">
+              <img src="mem2.png" alt="memory 2" loading="lazy">
+            </figure>
+            <figure class="mem">
+              <img src="mem3.png" alt="memory 3" loading="lazy">
+            </figure>
+            <figure class="mem">
+              <img src="mem4.png" alt="memory 4" loading="lazy">
+            </figure>
+            <figure class="mem">
+              <img src="mem5.png" alt="memory 5" loading="lazy">
+            </figure>
+            <figure class="mem">
+              <img src="mem6.png" alt="memory 6" loading="lazy">
+            </figure>
+          </div>
+
+          <div class="btnrow">
+            <button class="ghost tiny" id="backMem" type="button">back</button>
+            <button class="primary" id="toPromise" type="button">next</button>
+          </div>
+        </section>
+
+        <!-- step 5 promise -->
+        <section class="step" data-step="5">
+          <p style="margin:0 0 6px; color:var(--muted); text-transform: lowercase">mini promise</p>
+          <h2 style="margin:0 0 8px; font-size:20px; text-transform: lowercase">i promise i will</h2>
+
+          <div class="checklist">
+            <label class="check"><input type="checkbox" class="pcheck"> always be proud of you</label>
+            <label class="check"><input type="checkbox" class="pcheck"> be patient</label>
+            <label class="check"><input type="checkbox" class="pcheck"> listen</label>
+            <label class="check"><input type="checkbox" class="pcheck"> support your dreams</label>
+            <label class="check"><input type="checkbox" class="pcheck"> choose you every day</label>
+          </div>
+
+          <div class="btnrow">
+            <button class="primary" id="acceptPromise" type="button">i accept</button>
+            <button class="ghost tiny" id="backReasons" type="button">back</button>
+            <button class="ghost tiny" id="toPass" type="button">next</button>
+          </div>
+
+          <div class="msg" id="promiseMsg" style="display:none">deal. come here my love. 💗</div>
+        </section>
+
+        <!-- step 6 pass -->
+        <section class="step" data-step="6">
+          <p style="margin:0 0 6px; color:var(--muted); text-transform: lowercase">one last thing</p>
+          <h2 style="margin:0 0 10px; font-size:20px; text-transform: lowercase">type a tiny password to open your card</h2>
+          <input class="input" id="pass" placeholder="e.g. my love" />
+          <p class="hint">it can be anything. it is just for the vibe.</p>
+          <div class="btnrow">
+            <button class="ghost tiny" id="backPromise" type="button">back</button>
+            <button class="primary" id="open" type="button">open the card</button>
+          </div>
+          <div class="msg" id="preview" style="display:none"></div>
+        </section>
+
+        <!-- step 7 final -->
+        <section class="step" data-step="7">
+          <div class="final">
+            <div class="bigheart" aria-hidden="true"></div>
+            <div>
+              <h2 style="margin:0 0 8px; font-size:22px; text-transform: lowercase">a card for you, my love</h2>
+              <div class="msg" id="finalText"></div>
+              <div class="btnrow">
+                <button class="primary" id="copy" type="button">copy message</button>
+                <button class="ghost" id="again" type="button">play again</button>
+              </div>
+              <div class="footer">
+                <span>made with love by <strong id="from">your kian</strong></span>
+                <span><a href="#" id="download">download this page</a></span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const state = {
+    mood: null,
+    date: null,
+    pass: "",
+    herName: "envy",
+    nickname: "my love",
+    from: "your kian"
+  };
+
+  const FINAL_MESSAGE =
+`happy valentine's day, my love. you're my first ever valentine, so i feel honourable enough to put this much effort into making this interactive site just for you <3
+anyways, please know that i am always proud of you, don't let go of your dreams, be always happy and that cute and adorable little girl i know. i wish i was there to celebrate this holiday with you physically, but it's just a matter of time. you're my peace, my favorite person, and the one i always root for.
+i hope this message makes you feel how much i love and miss you.
+i love you so damn much, the love of my life. <333`;
+
+  const REASONS = [
+    "your personality",
+    "the way you care",
+    "your commitment",
+    "your hair",
+    "your voice",
+    "your soul"
+  ];
+
+  const $ = (s, el=document) => el.querySelector(s);
+  const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+
+  function show(step){
+    $$(".step").forEach(x => x.classList.remove("active"));
+    $(`.step[data-step="${step}"]`).classList.add("active");
+    burstHearts(8);
+  }
+
+  function setTitle(){
+    $("#title").textContent = `hi ${state.herName}, ${state.nickname} 💘`.toLowerCase();
+    $("#from").textContent = state.from.toLowerCase();
+  }
+  setTitle();
+
+  const hearts = $("#hearts");
+  function spawnHeart(extra=false){
+    const h = document.createElement("div");
+    h.className = "heart";
+    const left = Math.random() * 100;
+    const size = 12 + Math.random() * 20;
+    h.style.left = left + "vw";
+    h.style.bottom = (extra ? -5 : (Math.random()*10 - 5)) + "vh";
+    h.style.width = size + "px";
+    h.style.height = size + "px";
+    h.style.background = Math.random() < 0.4 ? "var(--accent2)" : "var(--accent)";
+    const dur = 5 + Math.random() * 5;
+    h.style.animationDuration = dur + "s";
+    h.style.animationDelay = (Math.random() * 0.5) + "s";
+    hearts.appendChild(h);
+    setTimeout(() => h.remove(), (dur+1)*1000);
+  }
+  setInterval(() => spawnHeart(false), 650);
+
+  $("#rain").addEventListener("click", () => {
+    for(let i=0;i<16;i++) setTimeout(()=>spawnHeart(true), i*70);
+  });
+
+  function spark(x,y){
+    for(let i=0;i<10;i++){
+      const s = document.createElement("div");
+      s.className = "spark";
+      s.style.left = x + "px";
+      s.style.top = y + "px";
+      const ang = Math.random() * Math.PI * 2;
+      const dist = 26 + Math.random()*46;
+      s.style.setProperty("--dx", Math.cos(ang)*dist + "px");
+      s.style.setProperty("--dy", Math.sin(ang)*dist + "px");
+      s.style.background = Math.random() < .5 ? "var(--accent2)" : "var(--accent)";
+      document.body.appendChild(s);
+      setTimeout(()=>s.remove(), 750);
+    }
+  }
+  window.addEventListener("pointerdown", (e) => {
+    if(e.target.closest("button, .pill, input, a, label")) return;
+    spark(e.clientX, e.clientY);
+  });
+
+  function burstHearts(n){
+    for(let i=0;i<n;i++) setTimeout(()=>spawnHeart(true), i*55);
+  }
+
+  const arena = $("#arena");
+  const yesBtn = $("#yesBtn");
+  const noBtn = $("#noBtn");
+  const yesMsg = $("#yesMsg");
+
+  let noMoves = 0;
+  const NO_MOVE_LIMIT = 18;
+
+  function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
+
+  function moveNo(){
+    if(noMoves >= NO_MOVE_LIMIT) return;
+    noMoves++;
+
+    const rect = arena.getBoundingClientRect();
+    const bw = noBtn.offsetWidth || 70;
+    const bh = noBtn.offsetHeight || 40;
+
+    const padding = 10;
+    const maxX = rect.width - bw - padding;
+    const maxY = rect.height - bh - padding;
+
+    const x = padding + Math.random() * Math.max(0, maxX - padding);
+    const y = padding + Math.random() * Math.max(0, maxY - padding);
+
+    noBtn.style.transform = `translate3d(${clamp(x, padding, maxX)}px, ${clamp(y, padding, maxY)}px, 0)`;
+  }
+
+  ["pointerenter","touchstart"].forEach(ev=>{
+    noBtn.addEventListener(ev, (e)=>{
+      moveNo();
+      burstHearts(3);
+      if(e && e.clientX) spark(e.clientX, e.clientY);
+    }, {passive:true});
+  });
+
+  yesBtn.addEventListener("click", (e)=>{
+    yesMsg.style.display = "block";
+    burstHearts(14);
+    spark(e.clientX, e.clientY);
+  });
+
+  $("#continue").addEventListener("click", ()=> show(1));
+
+  let moodChosen = false;
+  $$(".pill[data-mood]").forEach(p => p.addEventListener("click", (e) => {
+    $$(".pill[data-mood]").forEach(x => x.style.outline = "none");
+    p.style.outline = "2px solid #ffffff55";
+    p.style.outlineOffset = "2px";
+    state.mood = p.dataset.mood;
+    moodChosen = true;
+    spark(e.clientX, e.clientY);
+  }));
+
+  $("#to2").addEventListener("click", () => {
+    if(!moodChosen){ burstHearts(5); alert("pick a vibe first"); return; }
+    show(2);
+  });
+
+  let dateChosen = false;
+  $$(".pill[data-date]").forEach(p => p.addEventListener("click", (e) => {
+    $$(".pill[data-date]").forEach(x => x.style.outline = "none");
+    p.style.outline = "2px solid #ffffff55";
+    p.style.outlineOffset = "2px";
+    state.date = p.dataset.date;
+    dateChosen = true;
+    spark(e.clientX, e.clientY);
+  }));
+
+  $("#back1").addEventListener("click", () => show(1));
+
+  $("#toReasons").addEventListener("click", () => {
+    if(!dateChosen){ burstHearts(5); alert("pick a date idea first"); return; }
+    show(3);
+  });
+
+  let reasonIndex = 0;
+  const reasonBox = $("#reasonBox");
+  const reasonList = $("#reasonList");
+
+  function revealReason(){
+    if(reasonIndex < REASONS.length){
+      const r = REASONS[reasonIndex];
+      reasonBox.textContent = `reason ${reasonIndex + 1} is ${r}`;
+      const li = document.createElement("li");
+      li.textContent = r;
+      reasonList.appendChild(li);
+      reasonList.style.display = "block";
+      reasonIndex++;
+      burstHearts(6);
+    }else{
+      reasonBox.textContent = "and a million more that i can not fit here";
+      burstHearts(10);
+    }
+  }
+
+  $("#nextReason").addEventListener("click", revealReason);
+  $("#back2").addEventListener("click", () => show(2));
+  $("#toMemories").addEventListener("click", () => show(4));
+
+  $("#backMem").addEventListener("click", () => show(3));
+  $("#toPromise").addEventListener("click", () => show(5));
+
+  $("#backReasons").addEventListener("click", () => show(4));
+  $("#toPass").addEventListener("click", () => show(6));
+
+  $("#acceptPromise").addEventListener("click", () => {
+    $$(".pcheck").forEach(c => c.checked = true);
+    $("#promiseMsg").style.display = "block";
+    burstHearts(14);
+  });
+
+  $("#backPromise").addEventListener("click", () => show(5));
+
+  $("#open").addEventListener("click", () => {
+    state.pass = $("#pass").value.trim() || "my love";
+    $("#preview").style.display = "block";
+    $("#preview").textContent = "opening your card";
+    setTimeout(() => {
+      $("#finalText").textContent = FINAL_MESSAGE;
+      show(7);
+    }, 500);
+  });
+
+  $("#copy").addEventListener("click", async () => {
+    try{
+      await navigator.clipboard.writeText($("#finalText").textContent);
+      burstHearts(10);
+      alert("copied");
+    }catch(e){
+      alert("could not copy automatically. you can select the text and copy it manually.");
+    }
+  });
+
+  $("#again").addEventListener("click", () => {
+    moodChosen = false;
+    dateChosen = false;
+    reasonIndex = 0;
+    reasonList.innerHTML = "";
+    reasonList.style.display = "none";
+    reasonBox.textContent = "tap the button and i will reveal them one by one";
+    $("#promiseMsg").style.display = "none";
+    $$(".pcheck").forEach(c => c.checked = false);
+    state.mood = null;
+    state.date = null;
+    state.pass = "";
+    noMoves = 0;
+    $$(".pill").forEach(x => x.style.outline = "none");
+    $("#pass").value = "";
+    $("#preview").style.display = "none";
+    yesMsg.style.display = "none";
+    noBtn.style.transform = "translate3d(0,0,0)";
+    show(0);
+  });
+
+  $("#download").addEventListener("click", (e) => {
+    e.preventDefault();
+    const html = "<!doctype html>\n" + document.documentElement.outerHTML;
+    const blob = new Blob([html], {type:"text/html;charset=utf-8"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "valentine-envy.html";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url), 1000);
+  });
+</script>
+</body>
+</html>
